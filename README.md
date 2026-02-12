@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Expense Tracker (Next.js 14 Demo)
+
+Demo-quality expense tracker built with Next.js 14 App Router, TypeScript, and Tailwind CSS.
+
+## Features
+
+- Add, edit, and delete expenses
+- Fields: `date`, `amount`, `category`, `description`
+- Inline editing in the list
+- Filter by date range, category, and text search
+- Summary cards for total, this month, and top category
+- Currency selector (USD, EUR, GBP, BRL)
+- Data persistence via `localStorage`
+- Seeded demo data on first load
+
+## Categories
+
+`Food`, `Transportation`, `Entertainment`, `Shopping`, `Bills`, `Other`
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How to Test
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Run `npm run dev` and open `http://localhost:3000`.
+2. Confirm seed data appears on first load.
+3. Add a new expense with a valid amount (for example `12.50`) and verify it appears.
+4. Try invalid amount inputs (`-3`, `12.345`, empty) and verify validation feedback appears.
+5. Edit an existing expense inline and save; verify changes persist after refresh.
+6. Delete an expense and confirm the confirmation dialog appears before removal.
+7. Apply filters:
+   - date range
+   - category
+   - text query
+   and verify list updates correctly.
+8. Change currency and verify amount formatting updates.
+9. Refresh the page and verify expenses and currency remain persisted.
+10. Resize to mobile width and verify layout remains usable with no obvious UI issues.
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Dates are handled in local timezone.
+- CSV export and charting are intentionally out of this MVP.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
